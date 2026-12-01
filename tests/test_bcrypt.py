@@ -1,3 +1,5 @@
+import ast
+import pathlib
 import uuid
 from concurrent.futures import ThreadPoolExecutor
 
@@ -510,3 +512,18 @@ def test_multithreading():
         assert bcrypt.hashpw(pw, salt) == hash_
         assert bcrypt.checkpw(pw, hash_)
         assert bcrypt.kdf(pw, salt, 32, 50) == key
+
+
+def test_stub_declares_public_api():
+    # ``py.typed`` makes ``__init__.pyi`` authoritative for type checkers,
+    # so every name the package exports has to be declared there too.
+    stub = pathlib.Path(bcrypt.__file__).with_name("__init__.pyi")
+    declared = set()
+    for node in ast.parse(stub.read_text(encoding="utf-8")).body:
+        if isinstance(node, ast.FunctionDef):
+            declared.add(node.name)
+        elif isinstance(node, ast.AnnAssign) and isinstance(
+            node.target, ast.Name
+        ):
+            declared.add(node.target.id)
+    assert set(bcrypt.__all__) <= declared
