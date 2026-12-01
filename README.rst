@@ -36,6 +36,12 @@ For Fedora and RHEL-derivatives, the following command will ensure that the requ
 
     $ sudo yum install gcc cargo
 
+For SLES and openSUSE, the following command will ensure that the required dependencies are installed:
+
+.. code:: console
+
+    $ sudo zypper install gcc cargo
+
 For Alpine, the following command will ensure that the required dependencies are installed:
 
 .. code:: console
