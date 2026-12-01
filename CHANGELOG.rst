@@ -13,6 +13,8 @@ Unreleased
   which will also work on future free-threaded Python versions.
 * Added support for PyPy 3.12 and dropped support for PyPy 3.11. We now
   publish PyPy 3.12 ``manylinux`` wheels instead of PyPy 3.11 ones.
+* Dropped support for macOS on x86-64 (Intel). macOS wheels are now built for
+  arm64 only, with a minimum macOS version of 11.0.
 
 5.0.0
 -----
