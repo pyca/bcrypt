@@ -1,18 +1,20 @@
 Changelog
 =========
 
-Unreleased
-----------
+5.1.0
+-----
 
 * Bumped MSRV to 1.85.
 * Dropped support for Python 3.8.
 * Dropped support for free-threaded Python 3.13 (free-threaded Python 3.14 is
   still supported).
-* Added support for Python 3.15 and free-threaded Python 3.15.
-* We now publish ``abi3t`` (free-threaded stable ABI) wheels for Python 3.15,
-  which will also work on future free-threaded Python versions.
+* Added support for free-threaded Python 3.15. We now publish ``abi3t``
+  (free-threaded stable ABI) wheels for it, which will also work on future
+  free-threaded Python versions.
 * Added support for PyPy 3.12 and dropped support for PyPy 3.11. We now
   publish PyPy 3.12 ``manylinux`` wheels instead of PyPy 3.11 ones.
+* We no longer publish ``musllinux_1_1`` wheels; ``musllinux_1_2`` wheels
+  continue to be published.
 * Dropped support for macOS on x86-64 (Intel). macOS wheels are now built for
   arm64 only, with a minimum macOS version of 11.0.
 
