@@ -11,8 +11,8 @@ Unreleased
 * Added support for Python 3.15 and free-threaded Python 3.15.
 * We now publish ``abi3t`` (free-threaded stable ABI) wheels for Python 3.15,
   which will also work on future free-threaded Python versions.
-* We now publish PyPy 3.12 ``manylinux`` wheels instead of PyPy 3.11 ones.
-  PyPy 3.11 is still supported, but installs from the source distribution.
+* Added support for PyPy 3.12 and dropped support for PyPy 3.11. We now
+  publish PyPy 3.12 ``manylinux`` wheels instead of PyPy 3.11 ones.
 
 5.0.0
 -----
