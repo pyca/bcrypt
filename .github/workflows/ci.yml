@@ -112,7 +112,7 @@ jobs:
           - {VERSION: "3.14t", NOXSESSION: "tests"}
           - {VERSION: "3.15", NOXSESSION: "tests"}
           - {VERSION: "3.15t", NOXSESSION: "tests"}
-          - {VERSION: "pypy3.11", NOXSESSION: "tests"}
+          - {VERSION: "pypy3.12", NOXSESSION: "tests"}
 
           # MSRV
           - {VERSION: "3.13", NOXSESSION: "tests", RUST_VERSION: "1.85"}
