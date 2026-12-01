@@ -21,7 +21,6 @@ jobs:
           - {VERSION: "3.15", NOXSESSION: "tests"}
           - {VERSION: "3.15t", NOXSESSION: "tests"}
         MACOS:
-          - macos-15-intel
           - macos-latest
     name: "Python ${{ matrix.PYTHON.VERSION }} on ${{ matrix.MACOS }}"
     env:

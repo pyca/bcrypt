@@ -143,7 +143,7 @@ jobs:
             ABI_VERSION: 'cp315'
             DOWNLOAD_URL: 'https://www.python.org/ftp/python/3.15.0/python-3.15.0-macos11.pkg'
             BIN_PATH: '/Library/Frameworks/PythonT.framework/Versions/3.15/bin/python3.15t'
-    name: "Python ${{ matrix.PYTHON.VERSION }} ${{ matrix.PYTHON.ABI_VERSION }} on macOS"
+    name: "Python ${{ matrix.PYTHON.VERSION }} ${{ matrix.PYTHON.ABI_VERSION }} on macOS arm64"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -166,8 +166,6 @@ jobs:
       - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8
         with:
           toolchain: stable
-          # Add the x86-64 target in addition to the native arch (arm64)
-          target: x86_64-apple-darwin
 
       - run: ${{ matrix.PYTHON.BIN_PATH }} -m venv venv
       - run: venv/bin/pip install -U pip wheel setuptools setuptools-rust
@@ -183,9 +181,9 @@ jobs:
           venv/bin/python -m pip wheel -v $PY_LIMITED_API bcrypt*.tar.gz -w dist/ && mv dist/bcrypt*.whl wheelhouse
         env:
           PYTHON_VERSION: ${{ matrix.PYTHON.ABI_VERSION }}
-          MACOSX_DEPLOYMENT_TARGET: '10.12'
-          ARCHFLAGS: '-arch arm64 -arch x86_64'
-          _PYTHON_HOST_PLATFORM: 'macosx-10.9-universal2'
+          MACOSX_DEPLOYMENT_TARGET: '11.0'
+          ARCHFLAGS: '-arch arm64'
+          _PYTHON_HOST_PLATFORM: 'macosx-11.0-arm64'
       - run: venv/bin/pip install -f wheelhouse --no-index bcrypt
       - run: |
           venv/bin/python -c "import bcrypt;password = b'super secret password';hashed = bcrypt.hashpw(password, bcrypt.gensalt());bcrypt.checkpw(password, hashed)"
