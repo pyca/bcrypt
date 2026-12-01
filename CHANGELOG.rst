@@ -9,7 +9,8 @@ Unreleased
 * Dropped support for free-threaded Python 3.13 (free-threaded Python 3.14 is
   still supported).
 * Added support for Python 3.15 and free-threaded Python 3.15.
-* We now publish wheels for free-threaded Python 3.15.
+* We now publish ``abi3t`` (free-threaded stable ABI) wheels for Python 3.15,
+  which will also work on future free-threaded Python versions.
 
 5.0.0
 -----
