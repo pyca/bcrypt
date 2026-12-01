@@ -10,6 +10,7 @@ Unreleased
   still supported).
 * Added support for Python 3.15 and free-threaded Python 3.15.
 * We now publish wheels for free-threaded Python 3.15.
+* Added the missing attributes to the type stub.
 
 5.0.0
 -----
