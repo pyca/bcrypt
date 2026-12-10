@@ -163,7 +163,7 @@ jobs:
         run: |
           curl "${{ matrix.PYTHON.DOWNLOAD_URL }}" -o python.pkg
           sudo installer -pkg python.pkg -applyChoiceChangesXML .github/config/macos-pkg-choices-freethreaded-${{ matrix.PYTHON.VERSION  }}.xml -target /
-      - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31
         with:
           toolchain: stable
 
@@ -230,7 +230,7 @@ jobs:
           python-version: ${{ matrix.WINDOWS.ARCH == 'x64' && matrix.PYTHON.VERSION || format('cpython-{0}-windows-{1}-none', matrix.PYTHON.VERSION, matrix.WINDOWS.ARCH == 'arm64' && 'aarch64' || 'x86') }}
           activate-environment: true
           enable-cache: false
-      - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31
         with:
           toolchain: stable
           target: ${{ matrix.WINDOWS.RUST_TRIPLE }}
