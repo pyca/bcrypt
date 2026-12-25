@@ -95,7 +95,7 @@ Adjustable Work Factor
 ~~~~~~~~~~~~~~~~~~~~~~
 One of bcrypt's features is an adjustable logarithmic work factor. To adjust
 the work factor merely pass the desired number of rounds to
-``bcrypt.gensalt(rounds=12)`` which defaults to 12):
+``bcrypt.gensalt(rounds=12)`` which defaults to 12:
 
 .. code:: pycon
 
@@ -103,7 +103,7 @@ the work factor merely pass the desired number of rounds to
     >>> password = b"super secret password"
     >>> # Hash a password for the first time, with a certain number of rounds
     >>> hashed = bcrypt.hashpw(password, bcrypt.gensalt(14))
-    >>> # Check that a unhashed password matches one that has previously been
+    >>> # Check that an unhashed password matches one that has previously been
     >>> #   hashed
     >>> if bcrypt.checkpw(password, hashed):
     ...     print("It Matches!")
@@ -132,6 +132,9 @@ encode it to prevent NULL byte problems before hashing the result with
 
 .. code:: pycon
 
+    >>> import base64
+    >>> import hashlib
+    >>> import bcrypt
     >>> password = b"an incredibly long password" * 10
     >>> hashed = bcrypt.hashpw(
     ...     base64.b64encode(hashlib.sha256(password).digest()),
