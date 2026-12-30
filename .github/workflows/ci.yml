@@ -184,7 +184,10 @@ jobs:
 
   linux-distros:
     runs-on: ${{ matrix.IMAGE.RUNNER }}
-    container: ghcr.io/pyca/cryptography-runner-${{ matrix.IMAGE.IMAGE }}
+    container:
+      image: ghcr.io/pyca/cryptography-runner-${{ matrix.IMAGE.IMAGE }}
+      # register-qemu-arm needs this
+      options: ${{ endsWith(matrix.IMAGE.IMAGE, ':armv7l') && '--privileged' || '' }}
     strategy:
       fail-fast: false
       matrix:
@@ -193,6 +196,10 @@ jobs:
           - {IMAGE: "ubuntu-rolling:armv7l", NOXSESSION: "tests", RUNNER: "ubuntu-24.04-arm"}
     name: "${{ matrix.IMAGE.NOXSESSION }} on ${{ matrix.IMAGE.IMAGE }}"
     steps:
+      - name: Run 32-bit ARM code under QEMU if the CPU can't
+        run: register-qemu-arm
+        shell: busybox-static sh -e {0}
+        if: endsWith(matrix.IMAGE.IMAGE, ':armv7l')
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
