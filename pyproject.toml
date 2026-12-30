@@ -1,6 +1,6 @@
 [build-system]
 requires = [
-    "setuptools>=70.1.0",
+    "setuptools>=77.0.3",
     "setuptools-rust>=1.7.0",
 ]
 # Point to the setuptools' PEP517 build backend explicitly to
@@ -15,7 +15,8 @@ authors = [
     {name = "The Python Cryptographic Authority developers", email = "cryptography-dev@python.org"}
 ]
 description = "Modern password hashing for your software and your servers"
-license = {text = "Apache-2.0"}
+license = "Apache-2.0"
+license-files = ["LICENSE"]
 classifiers = [
     "Development Status :: 5 - Production/Stable",
     "Programming Language :: Python :: Implementation :: CPython",
